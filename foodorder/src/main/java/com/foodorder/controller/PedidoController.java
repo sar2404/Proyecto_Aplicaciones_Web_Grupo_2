@@ -1,8 +1,7 @@
 package com.foodorder.controller;
 
-import com.foodorder.domain.Usuario;
 import com.foodorder.service.PedidoService;
-import jakarta.servlet.http.HttpSession;
+import com.foodorder.service.UsuarioService;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
@@ -21,21 +20,23 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class PedidoController {
 
     private final PedidoService pedidoService;
+    private final UsuarioService usuarioService;
     private final MessageSource messageSource;
 
     @GetMapping("/listado")
     public String listado(Model model) {
         model.addAttribute("pedidos", pedidoService.getPedidos());
+        model.addAttribute("totalVendido", pedidoService.getTotalVendido());
         return "pedido/listado";
     }
 
     @GetMapping("/historial")
-    public String historial(HttpSession session, Model model) {
-        var usuario = (Usuario) session.getAttribute("usuarioLogueado");
-        if (usuario == null) {
+    public String historial(Model model) {
+        var usuario = usuarioService.getUsuarioActual();
+        if (usuario.isEmpty()) {
             return "redirect:/login";
         }
-        model.addAttribute("pedidos", pedidoService.getPedidosUsuario(usuario.getCorreo()));
+        model.addAttribute("pedidos", pedidoService.getPedidosUsuario(usuario.get().getCorreo()));
         return "pedido/listado";
     }
 
@@ -47,12 +48,14 @@ public class PedidoController {
     }
 
     @GetMapping("/detalle/{idPedido}")
-    public String detalle(@PathVariable Integer idPedido, HttpSession session, Model model, RedirectAttributes redirectAttributes) {
-        var usuario = (Usuario) session.getAttribute("usuarioLogueado");
-        if (usuario == null) {
+    public String detalle(@PathVariable Integer idPedido, Model model, RedirectAttributes redirectAttributes) {
+        var usuario = usuarioService.getUsuarioActual();
+        if (usuario.isEmpty()) {
             return "redirect:/login";
         }
-        var pedido = pedidoService.getPedido(idPedido, usuario.getCorreo(), "CLIENTE".equals(usuario.getRol()));
+        // Cocina y administrador ven todos los pedidos; el cliente solo los suyos (RN06)
+        boolean soloPropios = !usuario.get().tieneRol("COCINA");
+        var pedido = pedidoService.getPedido(idPedido, usuario.get().getCorreo(), soloPropios);
         if (pedido.isEmpty()) {
             redirectAttributes.addFlashAttribute("error", messageSource.getMessage("pedido.error03", null, Locale.getDefault()));
             return "redirect:/";

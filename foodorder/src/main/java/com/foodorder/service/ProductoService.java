@@ -22,6 +22,11 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
+    public List<Producto> getProductosPorCategoria(Integer idCategoria) {
+        return productoRepository.consultaJPQLPorCategoria(idCategoria);
+    }
+
     @Transactional
     public void save(Producto producto) {
         if (producto.getImagen() != null && producto.getImagen().isBlank()) {

@@ -2,14 +2,20 @@ package com.foodorder.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -47,6 +53,29 @@ public class Usuario implements Serializable {
     @Column(length = 255, nullable = false)
     private String contrasena;
 
-    @Column(length = 20, nullable = false)
-    private String rol;
+    // Un usuario inactivo no puede iniciar sesion
+    @Column(nullable = false)
+    private boolean activo = true;
+
+    // Relacion muchos a muchos por medio de la tabla usuario_rol
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "usuario_rol",
+            joinColumns = @JoinColumn(name = "id_usuario"),
+            inverseJoinColumns = @JoinColumn(name = "id_rol"))
+    private Set<Rol> roles = new HashSet<>();
+
+    // Perfil principal, para mostrarlo en pantalla. Los roles se acumulan
+    public String getPerfil() {
+        if (tieneRol("ADMINISTRADOR")) {
+            return "ADMINISTRADOR";
+        }
+        if (tieneRol("COCINA")) {
+            return "COCINA";
+        }
+        return "CLIENTE";
+    }
+
+    public boolean tieneRol(String nombreRol) {
+        return roles.stream().anyMatch(r -> r.getRol().equals(nombreRol));
+    }
 }
