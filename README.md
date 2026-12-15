@@ -17,12 +17,11 @@ Diseñar y desarrollar FoodOrder, un sistema web de pedidos para restaurante que
 - Jennifer Calderón Cordero
 - Esteban Bernardo Padilla Monge
 
-## Tecnologías previstas
+## Tecnologías
 
-De acuerdo con los requerimientos del proyecto y los contenidos desarrollados en el curso, se espera utilizar:
-
-- Java
+- Java 21
 - Spring Boot
+- Spring Security
 - HTML5
 - CSS
 - Thymeleaf
@@ -32,37 +31,43 @@ De acuerdo con los requerimientos del proyecto y los contenidos desarrollados en
 - Git
 - GitHub
 
-Durante el desarrollo podrán incorporarse otras tecnologías trabajadas en el curso según las necesidades del proyecto.
-
 ## Estado actual
 
-El proyecto cuenta con una base ejecutable en Spring Boot.
+### Avance anterior
 
-Se ha implementado:
-
-- Configuración de Maven con Java 21.
-- Conexión a MySQL.
-- Script de creación de la base de datos, usuario y tablas.
-- Entidades Categoria, Producto, Usuario, Pedido y DetallePedido.
-- Relaciones entre las entidades mediante JPA.
-- Repositorios para las cinco entidades.
-- Controlador de la página inicial.
-- Plantilla con fragmentos de encabezado, pie de página y Bootstrap.
+- Configuración de Maven con Java 21 y conexión a MySQL.
+- Entidades Categoria, Producto, Usuario, Pedido y DetallePedido con sus relaciones JPA.
+- Repositorios, servicios, controladores y vistas Thymeleaf con Bootstrap para productos, categorías, usuarios, carrito y pedidos.
+- Plantilla con fragmentos de encabezado y pie de página.
 - Archivo messages.properties para los textos de pantalla.
 
-- Servicios, controladores y vistas Thymeleaf con Bootstrap para productos, categorias, usuarios, carrito y pedidos.
-- Inicio y cierre de sesion mediante HttpSession, con contrasenas cifradas.
-- Script sql/datosPrueba.sql con usuarios, categorias y productos de prueba.
+### Avance 3
 
-Se verificó la compilación, el arranque, la conexión a MySQL y la visualización de la página inicial.
+Base de datos y arquitectura:
+
+- Script único sql/foodorder_definitivo.sql con 8 tablas relacionadas por llaves primarias y foráneas: usuario, rol, usuario_rol, ruta, categoria, producto, pedido y detalle_pedido.
+- Nuevas entidades Rol y Ruta. Usuario se relaciona con Rol mediante la tabla usuario_rol.
+- Consultas derivadas, consulta JPQL (productos por categoría) y consulta SQL nativa (total vendido).
+- Diagrama de la base de datos en docs/diagrama_bd.png.
+
+Seguridad y transacciones:
+
+- Inicio y cierre de sesión con Spring Security y contraseñas cifradas con BCrypt.
+- Roles ADMINISTRADOR, COCINA y CLIENTE. Los roles se acumulan: el administrador también tiene los permisos de cocina y cliente, y cocina también los de cliente.
+- Las rutas permitidas para cada rol se leen de la tabla ruta.
+- Página de acceso denegado cuando un usuario entra a una ruta que no le corresponde.
+- Los usuarios inactivos no pueden iniciar sesión.
+- Carrito en sesión con modificación de cantidades.
+- Confirmación del pedido con @Transactional: se guardan el pedido y sus detalles en una sola transacción.
+
+Se verificó la compilación, el arranque, el inicio de sesión de cada rol, las restricciones de rutas y el registro de pedidos en MySQL.
 
 ### Historias de usuario
 
-- Implementadas: HU01, HU02, HU03, HU04, HU07, HU09, HU10, HU11, HU12, HU13, HU15, HU16, HU17, HU18, HU19 y HU20.
-- Pendientes: HU05, HU06 y HU08.
-- Parcial: HU14. El menu cambia segun el rol, pero la restriccion de rutas por rol queda pendiente.
+- Implementadas: HU01, HU02, HU03, HU04, HU05, HU07, HU08, HU09, HU10, HU11, HU12, HU13, HU14, HU15, HU16, HU17, HU18, HU19 y HU20.
+- Pendiente: HU06.
 
-Las imagenes de los productos se registran por URL. La fecha del pedido se genera automaticamente en MySQL.
+Las imágenes de los productos se registran por URL. La fecha del pedido se genera automáticamente en MySQL.
 
 ## Ejecución
 
@@ -77,22 +82,25 @@ Las imagenes de los productos se registran por URL. La fecha del pedido se gener
 
 1. Iniciar MySQL Server.
 2. Abrir MySQL Workbench con una conexión administradora.
-3. Abrir el archivo sql/creaTabla.sql ubicado en la raíz del repositorio.
-4. Ejecutar el script en una instalación donde todavía no existan la base foodorder ni el usuario usuario_foodorder.
+3. Abrir el archivo sql/foodorder_definitivo.sql ubicado en la raíz del repositorio.
+4. Ejecutar el script completo.
 
-El script crea la base de datos foodorder, el usuario usuario_foodorder y las cinco tablas del proyecto.
+El script crea la base de datos foodorder, el usuario usuario_foodorder, las 8 tablas y los datos de prueba.
 
-Si la base y el usuario ya existen, no ejecutar nuevamente todo el script.
+Atención: el script borra la base foodorder y el usuario usuario_foodorder si ya existen, por lo que se pierden los datos que se hayan agregado.
 
-Despues, ejecutar una sola vez el archivo sql/datosPrueba.sql para cargar los datos de prueba.
+Los archivos sql/creaTabla.sql y sql/datosPrueba.sql corresponden al avance anterior y ya no deben ejecutarse, porque no incluyen las tablas de seguridad.
 
 ### Usuarios de prueba
 
-Son usuarios ficticios creados por sql/datosPrueba.sql:
+Son usuarios ficticios creados por sql/foodorder_definitivo.sql:
 
-- Cliente: cliente@foodorder.test / Cliente_Prueba1
-- Administrador: admin@foodorder.test / Admin_Prueba1
-- Cocina: cocina@foodorder.test / Cocina_Prueba1
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Cliente | cliente@foodorder.test | Cliente_Prueba1 |
+| Administrador | admin@foodorder.test | Admin_Prueba1 |
+| Cocina | cocina@foodorder.test | Cocina_Prueba1 |
+| Cliente inactivo (no puede entrar) | inactivo@foodorder.test | Cliente_Prueba1 |
 
 ### Configuración de la aplicación
 
@@ -102,7 +110,7 @@ El archivo foodorder/src/main/resources/application.properties contiene la conex
 - Puerto de MySQL: 3306.
 - Base de datos: foodorder.
 - Usuario: usuario_foodorder.
-- Contraseña: la definida en sql/creaTabla.sql.
+- Contraseña: la definida en sql/foodorder_definitivo.sql.
 
 ### Arranque desde NetBeans
 
@@ -116,7 +124,7 @@ El archivo foodorder/src/main/resources/application.properties contiene la conex
 
 La aplicación utiliza el puerto 80, que debe estar disponible.
 
-La pagina inicial muestra el menu con los productos disponibles.
+La página inicial muestra el menú con los productos disponibles y permite filtrarlos por categoría.
 
 ## Acuerdo preliminar de trabajo por ramas
 
