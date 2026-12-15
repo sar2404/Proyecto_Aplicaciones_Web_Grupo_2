@@ -33,7 +33,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/guardar")
-    public String guardar(@Valid Usuario usuario, BindingResult bindingResult, RedirectAttributes redirectAttributes) {
+    public String guardar(@Valid Usuario usuario, BindingResult bindingResult, @RequestParam String perfil, RedirectAttributes redirectAttributes) {
         String titulo = "todoOk";
         String mensaje = "mensaje.actualizado";
         if (bindingResult.hasErrors()) {
@@ -41,7 +41,7 @@ public class UsuarioController {
             mensaje = "usuario.error04";
         } else {
             try {
-                usuarioService.save(usuario);
+                usuarioService.save(usuario, perfil);
             } catch (IllegalArgumentException e) {
                 titulo = "error";
                 mensaje = "usuario.error06";

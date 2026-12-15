@@ -58,6 +58,19 @@ public class CarritoService {
         getCarrito(session).remove(idProducto);
     }
 
+    // Si la cantidad es 0 o menos, el producto se quita del carrito
+    public void actualizar(HttpSession session, Integer idProducto, Integer cantidad) {
+        var carrito = getCarrito(session);
+        if (!carrito.containsKey(idProducto)) {
+            return;
+        }
+        if (cantidad == null || cantidad <= 0) {
+            carrito.remove(idProducto);
+        } else {
+            carrito.put(idProducto, Math.min(cantidad, 20));
+        }
+    }
+
     public void vaciar(HttpSession session) {
         getCarrito(session).clear();
     }

@@ -38,10 +38,15 @@ public class PedidoService {
         return pedidoRepository.findByEstadoNotOrderByIdPedidoAsc("Entregado");
     }
 
+    @Transactional(readOnly = true)
+    public BigDecimal getTotalVendido() {
+        return pedidoRepository.consultaSQLTotalVendido();
+    }
+
     // Un cliente solo puede consultar sus propios pedidos
     @Transactional(readOnly = true)
-    public Optional<Pedido> getPedido(Integer idPedido, String correo, boolean esCliente) {
-        return pedidoRepository.findById(idPedido).filter(pedido -> !esCliente || pedido.getUsuario().getCorreo().equals(correo));
+    public Optional<Pedido> getPedido(Integer idPedido, String correo, boolean soloPropios) {
+        return pedidoRepository.findById(idPedido).filter(pedido -> !soloPropios || pedido.getUsuario().getCorreo().equals(correo));
     }
 
     @Transactional

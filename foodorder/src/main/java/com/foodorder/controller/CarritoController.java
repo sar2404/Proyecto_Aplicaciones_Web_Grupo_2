@@ -1,8 +1,8 @@
 package com.foodorder.controller;
 
-import com.foodorder.domain.Usuario;
 import com.foodorder.service.CarritoService;
 import com.foodorder.service.PedidoService;
+import com.foodorder.service.UsuarioService;
 import jakarta.servlet.http.HttpSession;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +22,7 @@ public class CarritoController {
 
     private final CarritoService carritoService;
     private final PedidoService pedidoService;
+    private final UsuarioService usuarioService;
     private final MessageSource messageSource;
 
     @GetMapping("/listado")
@@ -48,6 +49,13 @@ public class CarritoController {
         return "redirect:/carrito/listado";
     }
 
+    // HU08: modificar la cantidad de un producto del carrito
+    @PostMapping("/actualizar")
+    public String actualizar(@RequestParam Integer idProducto, @RequestParam Integer cantidad, HttpSession session) {
+        carritoService.actualizar(session, idProducto, cantidad);
+        return "redirect:/carrito/listado";
+    }
+
     @PostMapping("/vaciar")
     public String vaciar(HttpSession session) {
         carritoService.vaciar(session);
@@ -56,12 +64,12 @@ public class CarritoController {
 
     @PostMapping("/confirmar")
     public String confirmar(HttpSession session, RedirectAttributes redirectAttributes) {
-        var usuario = (Usuario) session.getAttribute("usuarioLogueado");
-        if (usuario == null) {
+        var usuario = usuarioService.getUsuarioActual();
+        if (usuario.isEmpty()) {
             return "redirect:/login";
         }
         try {
-            var pedido = pedidoService.crearPedido(usuario.getCorreo(), carritoService.getItems(session));
+            var pedido = pedidoService.crearPedido(usuario.get().getCorreo(), carritoService.getItems(session));
             carritoService.vaciar(session);
             redirectAttributes.addFlashAttribute("todoOk", messageSource.getMessage("pedido.confirmado", null, Locale.getDefault()));
             return "redirect:/pedido/detalle/" + pedido.getIdPedido();

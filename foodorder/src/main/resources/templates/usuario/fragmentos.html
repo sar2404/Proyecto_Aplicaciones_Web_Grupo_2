@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label for="usuarioRol">[[#{usuario.rol}]]</label>
-                                    <select id="usuarioRol" name="rol" class="form-select" required>
+                                    <select id="usuarioRol" name="perfil" class="form-select" required>
                                         <option th:each="r : ${roles}" th:value="${r}">[[${r}]]</option>
                                     </select>
                                 </div>
@@ -74,10 +74,10 @@
                                             <td>[[${u.idUsuario}]]</td>
                                             <td>[[${u.nombre}]]</td>
                                             <td>[[${u.correo}]]</td>
-                                            <td>[[${u.rol}]]</td>
+                                            <td><span th:each="r : ${u.roles}" class="badge text-bg-secondary me-1">[[${r.rol}]]</span></td>
                                             <td class="text-nowrap">
                                                 <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal" th:data-bs-id="${u.idUsuario}" th:data-bs-descripcion="${u.nombre}"><i class="fa-solid fa-trash"></i> [[#{accion.eliminar}]]</button>
-                                                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-modo="editar" th:data-titulo="#{accion.actualizar}" th:data-id="${u.idUsuario}" th:data-nombre="${u.nombre}" th:data-correo="${u.correo}" th:data-rol="${u.rol}"><i class="fas fa-pencil-alt"></i> [[#{accion.actualizar}]]</button>
+                                                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-modo="editar" th:data-titulo="#{accion.actualizar}" th:data-id="${u.idUsuario}" th:data-nombre="${u.nombre}" th:data-correo="${u.correo}" th:data-rol="${u.perfil}"><i class="fas fa-pencil-alt"></i> [[#{accion.actualizar}]]</button>
                                             </td>
                                         </tr>
                                     </tbody>

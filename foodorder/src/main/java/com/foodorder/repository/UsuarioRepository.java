@@ -15,4 +15,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     public Optional<Usuario> findByCorreo(String correo);
 
+    // Para el login: solo usuarios activos
+    public Optional<Usuario> findByCorreoAndActivoTrue(String correo);
+
 }
