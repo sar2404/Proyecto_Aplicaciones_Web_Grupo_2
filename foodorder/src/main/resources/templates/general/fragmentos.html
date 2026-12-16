@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es" th:lang="${#locale.language}">
 
     <!-- Fragmento 1, el HEAD -->
     <head th:fragment="head">
@@ -19,21 +19,28 @@
         <!-- Fragmento 2, el HEADER -->
         <header th:fragment="header">
             <nav class="navbar navbar-expand-xl sticky-top bg-white border-bottom">
-                <div class="container">
+                <div class="container-xxl">
                     <a class="navbar-brand fw-bold fs-4" th:href="@{/}">Food<span style="color: var(--fo-accent);">Order</span></a>
                     <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
                     <div class="collapse navbar-collapse" id="navbarCollapse">
                         <ul class="navbar-nav mx-auto">
-                            <li class="nav-item"><a class="nav-link fw-semibold" th:href="@{/}">[[#{plantilla.menu}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('CLIENTE')"><a class="nav-link fw-semibold" th:href="@{/pedido/historial}">[[#{plantilla.pedidos}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold" th:href="@{/panel}">[[#{plantilla.panel}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold" th:href="@{/producto/listado}">[[#{plantilla.productos}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold" th:href="@{/categoria/listado}">[[#{plantilla.categorias}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold" th:href="@{/pedido/listado}">[[#{plantilla.todosPedidos}]]</a></li>
-                            <li class="nav-item" sec:authorize="hasRole('COCINA')"><a class="nav-link fw-semibold" th:href="@{/pedido/cocina}">[[#{plantilla.cocina}]]</a></li>
+                            <li class="nav-item"><a class="nav-link fw-semibold text-nowrap" th:href="@{/}">[[#{plantilla.menu}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('CLIENTE')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/pedido/historial}">[[#{plantilla.pedidos}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/panel}">[[#{plantilla.panel}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/producto/listado}">[[#{plantilla.productos}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/categoria/listado}">[[#{plantilla.categorias}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('ADMINISTRADOR')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/pedido/listado}">[[#{plantilla.todosPedidos}]]</a></li>
+                            <li class="nav-item" sec:authorize="hasRole('COCINA')"><a class="nav-link fw-semibold text-nowrap" th:href="@{/pedido/cocina}">[[#{plantilla.cocina}]]</a></li>
                         </ul>
-                        <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-fo-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" th:title="#{plantilla.idioma}"><i class="fas fa-globe"></i> [[${#strings.toUpperCase(#locale.language)}]]</button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="?lang=es_CR">[[#{plantilla.espanol}]]</a></li>
+                                    <li><a class="dropdown-item" href="?lang=en_CR">[[#{plantilla.ingles}]]</a></li>
+                                </ul>
+                            </div>
                             <a sec:authorize="isAnonymous()" class="btn btn-fo-secondary" th:href="@{/login}"><i class="fas fa-user-lock"></i> [[#{login.login}]]</a>
                             <a sec:authorize="isAnonymous()" class="btn btn-fo-secondary" th:href="@{/registro/nuevo}"><i class="fas fa-user-plus"></i> [[#{accion.registrar}]]</a>
                             <span sec:authorize="isAuthenticated()" class="fw-semibold">[[${session.usuarioNombre}]]</span>
@@ -62,7 +69,7 @@
                         <i class="fa-solid fa-bomb"></i> <strong class="me-auto"> [[#{error}]]</strong>
                     </div>
                     <div class="toast-body">
-                        <p>[[${error}]]</p>
+                        <p>[[#{${error}}]]</p>
                         <div class="mt-2 pt-2 border-top text-center">
                             <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="toast">[[#{accion.cerrar}]]</button>
                         </div>
@@ -73,7 +80,7 @@
                         <i class="fa-solid fa-square-check"></i> <strong class="me-auto"> [[#{atencion}]]</strong>
                     </div>
                     <div class="toast-body">
-                        <p>[[${todoOk}]]</p>
+                        <p>[[#{${todoOk}}]]</p>
                         <div class="mt-2 pt-2 border-top text-center">
                             <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="toast">[[#{accion.cerrar}]]</button>
                         </div>

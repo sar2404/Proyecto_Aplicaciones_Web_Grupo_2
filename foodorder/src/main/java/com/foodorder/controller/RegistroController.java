@@ -3,9 +3,7 @@ package com.foodorder.controller;
 import com.foodorder.domain.Usuario;
 import com.foodorder.service.UsuarioService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +17,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class RegistroController {
 
     private final UsuarioService usuarioService;
-    private final MessageSource messageSource;
 
     @GetMapping("/nuevo")
     public String nuevo() {
@@ -32,7 +29,7 @@ public class RegistroController {
         if (!bindingResult.hasErrors()) {
             try {
                 usuarioService.registrar(usuario);
-                redirectAttributes.addFlashAttribute("todoOk", messageSource.getMessage("registro.exito", null, Locale.getDefault()));
+                redirectAttributes.addFlashAttribute("todoOk", "registro.exito");
                 return "redirect:/login";
             } catch (IllegalArgumentException e) {
                 mensaje = "usuario.error06";
@@ -40,7 +37,7 @@ public class RegistroController {
                 mensaje = "usuario.error05";
             }
         }
-        redirectAttributes.addFlashAttribute("error", messageSource.getMessage(mensaje, null, Locale.getDefault()));
+        redirectAttributes.addFlashAttribute("error", mensaje);
         return "redirect:/registro/nuevo";
     }
 

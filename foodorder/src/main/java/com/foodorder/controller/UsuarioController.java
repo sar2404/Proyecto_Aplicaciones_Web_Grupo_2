@@ -3,9 +3,7 @@ package com.foodorder.controller;
 import com.foodorder.domain.Usuario;
 import com.foodorder.service.UsuarioService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,7 +19,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-    private final MessageSource messageSource;
 
     @GetMapping("/listado")
     public String listado(Model model) {
@@ -50,7 +47,7 @@ public class UsuarioController {
                 mensaje = "usuario.error05";
             }
         }
-        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
+        redirectAttributes.addFlashAttribute(titulo, mensaje);
         return "redirect:/usuario/listado";
     }
 
@@ -70,7 +67,7 @@ public class UsuarioController {
             titulo = "error";
             detalle = "usuario.error03";
         }
-        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(detalle, null, Locale.getDefault()));
+        redirectAttributes.addFlashAttribute(titulo, detalle);
         return "redirect:/usuario/listado";
     }
 

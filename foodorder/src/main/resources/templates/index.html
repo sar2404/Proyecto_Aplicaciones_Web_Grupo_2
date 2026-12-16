@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es" th:lang="${#locale.language}">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body class="d-flex flex-column min-vh-100">
         <header th:replace="~{general/fragmentos :: header}"></header>
         <main class="container py-5">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center gy-5 gx-lg-5">
                 <div class="col-lg-6">
                     <div class="d-flex align-items-center gap-2 mb-3">
                         <hr class="opacity-100 m-0" style="width: 30px; border: 2px solid var(--fo-accent);"/>
@@ -20,14 +20,14 @@
                 <div class="col-lg-6 position-relative">
                     <div class="position-relative" style="height: 500px;">
                         <img src="https://images.unsplash.com/photo-1607730127050-e32a8c756fb9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="w-100 h-100 shadow" style="object-fit: cover; border-radius: 40% 40% 20% 20%;" th:alt="#{inicio.imagen}"/>
-                        <div class="position-absolute bg-white p-3 rounded-4 shadow-sm d-flex align-items-center gap-3" style="top: 50px; left: -20px;">
+                        <div class="position-absolute bg-white p-3 rounded-4 shadow-sm d-flex align-items-center gap-3 fo-flotante-izquierda">
                             <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: var(--fo-accent-soft); color: var(--fo-accent);"><i class="fas fa-clock fs-5"></i></div>
                             <div>
                                 <small class="text-secondary d-block" style="font-size: 0.7rem;">[[#{inicio.seguimiento}]]</small>
                                 <strong class="small">[[#{inicio.seguimientoTexto}]]</strong>
                             </div>
                         </div>
-                        <div class="position-absolute bg-white p-3 rounded-4 shadow-sm d-flex align-items-center gap-3" style="bottom: 50px; right: -20px;">
+                        <div class="position-absolute bg-white p-3 rounded-4 shadow-sm d-flex align-items-center gap-3 fo-flotante-derecha">
                             <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(34, 197, 94, 0.1); color: var(--fo-success);"><i class="fas fa-check fs-5"></i></div>
                             <div>
                                 <small class="text-secondary d-block" style="font-size: 0.7rem;">[[#{inicio.frescura}]]</small>
