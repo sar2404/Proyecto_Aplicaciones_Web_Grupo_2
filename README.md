@@ -28,6 +28,7 @@ Diseñar y desarrollar FoodOrder, un sistema web de pedidos para restaurante que
 - Bootstrap
 - Hibernate / JPA
 - MySQL
+- OpenPDF
 - Git
 - GitHub
 
@@ -61,6 +62,24 @@ Seguridad y transacciones:
 - Confirmación del pedido con @Transactional: se guardan el pedido y sus detalles en una sola transacción.
 
 Se verificó la compilación, el arranque, el inicio de sesión de cada rol, las restricciones de rutas y el registro de pedidos en MySQL.
+
+### Idiomas y celular
+
+La pagina ya se puede ver en espanol y en ingles. Se cambia con el boton del mundo que sale en el menu. Tambien cambian los avisos, los estados del pedido y los roles. Los platos y las categorias vienen de la base, entonces esos se quedan en espanol.
+
+Los textos estan en messages_es.properties y messages_en.properties. Si se agrega uno nuevo hay que ponerlo en los dos y tambien en messages.properties.
+
+En celular las tablas se mueven hacia los lados y nada se sale de la pantalla. Todas las paginas quedaron con el mismo color naranja.
+
+Las capturas estan en docs/capturas.
+
+### Investigacion adicional
+
+Investigamos OpenPDF, una libreria gratuita de Java para crear archivos PDF. No se vio en el curso. La usamos para el comprobante del pedido.
+
+Desde el detalle del pedido el cliente baja su comprobante con los productos, las cantidades y el total. Le sirve para guardarlo o imprimirlo, y sale en el idioma que tenga puesto. Cada cliente solo puede bajar los suyos.
+
+La libreria se agrego en el pom.xml. El PDF se arma en ComprobanteService y PedidoController lo manda como descarga. Para eso usamos ResponseEntity, porque el navegador recibe un archivo y no una pagina.
 
 ### Historias de usuario
 
