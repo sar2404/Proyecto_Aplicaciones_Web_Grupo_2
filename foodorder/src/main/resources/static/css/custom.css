@@ -78,3 +78,40 @@ body {
   background-color: var(--fo-accent);
   border-radius: 2px;
 }
+
+/* Tarjetas flotantes del inicio */
+.fo-flotante-izquierda {
+  top: 50px;
+  left: -20px;
+}
+
+.fo-flotante-derecha {
+  bottom: 50px;
+  right: -20px;
+}
+
+@media (max-width: 1399px) {
+  .fo-flotante-izquierda {
+    left: 10px;
+  }
+
+  .fo-flotante-derecha {
+    right: 10px;
+  }
+}
+
+/* Paginas internas con el color del sistema */
+.fo-fondo {
+  background-color: var(--fo-accent);
+}
+
+.btn-primary {
+  background-color: var(--fo-accent);
+  border-color: var(--fo-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+  background-color: #e64d2c !important;
+  border-color: #e64d2c !important;
+}

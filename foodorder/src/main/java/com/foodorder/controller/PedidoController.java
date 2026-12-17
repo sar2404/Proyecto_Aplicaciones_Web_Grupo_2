@@ -1,10 +1,13 @@
 package com.foodorder.controller;
 
+import com.foodorder.service.ComprobanteService;
 import com.foodorder.service.PedidoService;
 import com.foodorder.service.UsuarioService;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.MessageSource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,7 +24,7 @@ public class PedidoController {
 
     private final PedidoService pedidoService;
     private final UsuarioService usuarioService;
-    private final MessageSource messageSource;
+    private final ComprobanteService comprobanteService;
 
     @GetMapping("/listado")
     public String listado(Model model) {
@@ -57,20 +60,34 @@ public class PedidoController {
         boolean soloPropios = !usuario.get().tieneRol("COCINA");
         var pedido = pedidoService.getPedido(idPedido, usuario.get().getCorreo(), soloPropios);
         if (pedido.isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", messageSource.getMessage("pedido.error03", null, Locale.getDefault()));
+            redirectAttributes.addFlashAttribute("error", "pedido.error03");
             return "redirect:/";
         }
         model.addAttribute("pedido", pedido.get());
         return "pedido/detalle";
     }
 
+    // descarga el pdf del pedido
+    @GetMapping("/comprobante/{idPedido}")
+    public ResponseEntity<byte[]> comprobante(@PathVariable Integer idPedido, Locale locale) {
+
+        var usuario = usuarioService.getUsuarioActual().orElseThrow();
+        boolean soloPropios = !usuario.tieneRol("COCINA");
+        var pedido = pedidoService.getPedido(idPedido, usuario.getCorreo(), soloPropios);
+        if (pedido.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        var archivo = ContentDisposition.attachment().filename("comprobante-" + idPedido + ".pdf").build();
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).header("Content-Disposition", archivo.toString()).body(comprobanteService.crearComprobante(pedido.get(), locale));
+    }
+
     @PostMapping("/estado")
     public String estado(@RequestParam Integer idPedido, @RequestParam String estado, RedirectAttributes redirectAttributes) {
         try {
             pedidoService.actualizarEstado(idPedido, estado);
-            redirectAttributes.addFlashAttribute("todoOk", messageSource.getMessage("mensaje.actualizado", null, Locale.getDefault()));
+            redirectAttributes.addFlashAttribute("todoOk", "mensaje.actualizado");
         } catch (IllegalArgumentException e) {
-            redirectAttributes.addFlashAttribute("error", messageSource.getMessage("pedido.error04", null, Locale.getDefault()));
+            redirectAttributes.addFlashAttribute("error", "pedido.error04");
         }
         return "redirect:/pedido/cocina";
     }

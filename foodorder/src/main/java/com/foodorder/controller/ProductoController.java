@@ -4,9 +4,7 @@ import com.foodorder.domain.Producto;
 import com.foodorder.service.CategoriaService;
 import com.foodorder.service.ProductoService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.MessageSource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,7 +22,6 @@ public class ProductoController {
 
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
-    private final MessageSource messageSource;
 
     @GetMapping("/listado")
     public String listado(Model model) {
@@ -50,7 +47,7 @@ public class ProductoController {
                 mensaje = "producto.error05";
             }
         }
-        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
+        redirectAttributes.addFlashAttribute(titulo, mensaje);
         return "redirect:/producto/listado";
     }
 
@@ -70,7 +67,7 @@ public class ProductoController {
             titulo = "error";
             detalle = "producto.error03";
         }
-        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(detalle, null, Locale.getDefault()));
+        redirectAttributes.addFlashAttribute(titulo, detalle);
         return "redirect:/producto/listado";
     }
 

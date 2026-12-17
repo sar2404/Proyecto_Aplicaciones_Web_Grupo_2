@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
         <header th:replace="~{general/fragmentos :: header}"></header>
@@ -7,33 +7,36 @@
             <div class="card p-2">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">[[#{pedido.detalle}]] #[[${pedido.idPedido}]]</h4>
-                    <span class="badge text-bg-info fs-6">[[${pedido.estado}]]</span>
+                    <span class="badge text-bg-info fs-6">[[#{${'estado.' + pedido.estado}}]]</span>
                 </div>
                 <div class="card-body">
                     <p class="mb-1"><strong>[[#{pedido.fecha}]]:</strong> [[${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}]]</p>
                     <p><strong>[[#{pedido.cliente}]]:</strong> [[${pedido.usuario.nombre}]]</p>
-                    <table class="table table-striped align-middle">
-                        <thead>
-                            <tr>
-                                <th>[[#{carrito.producto}]]</th>
-                                <th class="text-center">[[#{carrito.cantidad}]]</th>
-                                <th class="text-end">[[#{carrito.subtotal}]]</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr th:each="d : ${pedido.detalles}">
-                                <td>[[${d.producto.nombre}]]</td>
-                                <td class="text-center">[[${d.cantidad}]]</td>
-                                <td class="text-end">[[${#numbers.formatCurrency(d.subtotal)}]]</td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <th colspan="2" class="text-end">[[#{pedido.total}]]</th>
-                                <th class="text-end">[[${#numbers.formatCurrency(pedido.total)}]]</th>
-                            </tr>
-                        </tfoot>
-                    </table>
+                    <a th:href="@{/pedido/comprobante/{id}(id=${pedido.idPedido})}" class="btn btn-fo-primary mb-3"><i class="fa-solid fa-file-pdf"></i> [[#{accion.comprobante}]]</a>
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>[[#{carrito.producto}]]</th>
+                                    <th class="text-center">[[#{carrito.cantidad}]]</th>
+                                    <th class="text-end">[[#{carrito.subtotal}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="d : ${pedido.detalles}">
+                                    <td>[[${d.producto.nombre}]]</td>
+                                    <td class="text-center">[[${d.cantidad}]]</td>
+                                    <td class="text-end">[[${#numbers.formatCurrency(d.subtotal)}]]</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="2" class="text-end">[[#{pedido.total}]]</th>
+                                    <th class="text-end">[[${#numbers.formatCurrency(pedido.total)}]]</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
                 </div>
             </div>
         </main>

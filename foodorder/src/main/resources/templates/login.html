@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
         <header th:replace="~{general/fragmentos :: header}"></header>
         <div class="row my-5 mx-0">
             <div class="col-md-4 offset-md-4">
                 <div class="card">
-                    <div class="card-header bg-success text-white text-center">
+                    <div class="card-header fo-fondo text-white text-center">
                         <h2>[[#{login.login}]]</h2>
                     </div>
                     <div class="card-body">
